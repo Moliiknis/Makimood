@@ -1,0 +1,179 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import { DEFAULTS, LOOKS, PARAM_NAMES, cloneState, deserialize, serialize } from "./engine.js";
+import { applyParams, grabFrame, inAE, readParams } from "./ae.js";
+import Inspector from "./components/Inspector.jsx";
+import LookLibrary from "./components/LookLibrary.jsx";
+import Viewer from "./components/Viewer.jsx";
+
+const PREVIEW_MAX_W = 1280;
+const THUMB_W = 200;
+const SAVED_KEY = "moodbox.saved.v1";
+
+function toImageData(img, maxW) {
+  const scale = Math.min(1, maxW / img.width);
+  const w = Math.max(1, Math.round(img.width * scale)), h = Math.max(1, Math.round(img.height * scale));
+  const c = document.createElement("canvas");
+  c.width = w;
+  c.height = h;
+  const ctx = c.getContext("2d");
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(img, 0, 0, w, h);
+  return ctx.getImageData(0, 0, w, h);
+}
+
+function loadSaved() {
+  try { return JSON.parse(localStorage.getItem(SAVED_KEY)) || []; } catch { return []; }
+}
+function storeSaved(list) {
+  try { localStorage.setItem(SAVED_KEY, JSON.stringify(list)); } catch { /* storage unavailable */ }
+}
+
+export default function App() {
+  const [state, setState] = useState(() => cloneState(DEFAULTS));
+  const [baseline, setBaseline] = useState(null);
+  const [source, setSource] = useState(null);
+  const [thumbSource, setThumbSource] = useState(null);
+  const [compare, setCompare] = useState(false);
+  const [query, setQuery] = useState("");
+  const [saved, setSaved] = useState(loadSaved);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [toast, setToast] = useState(null);
+  const toastTimer = useRef(0);
+
+  const notify = useCallback((text, isError = false) => {
+    clearTimeout(toastTimer.current);
+    setToast({ text, isError, key: Date.now() });
+    toastTimer.current = setTimeout(() => setToast(null), 2400);
+  }, []);
+
+  const update = useCallback((patch) => setState((s) => ({ ...s, ...patch })), []);
+
+  const refreshFrame = useCallback(async () => {
+    setLoading(true);
+    try {
+      const img = await grabFrame();
+      setSource(toImageData(img, PREVIEW_MAX_W));
+      setThumbSource(toImageData(img, THUMB_W));
+      setError(null);
+    } catch (e) {
+      setError(e.message);
+      notify(e.message, true);
+    } finally {
+      setLoading(false);
+    }
+  }, [notify]);
+
+  const readFromAE = useCallback(async () => {
+    if (!inAE) return;
+    try {
+      const text = await readParams(PARAM_NAMES);
+      if (text) {
+        const s = deserialize(text);
+        setState(s);
+        setBaseline(s);
+      }
+    } catch (e) {
+      notify(e.message, true);
+    }
+  }, [notify]);
+
+  useEffect(() => {
+    readFromAE();
+    refreshFrame();
+  }, [readFromAE, refreshFrame]);
+
+  const apply = useCallback(async () => {
+    try {
+      const layer = await applyParams(serialize(state));
+      setBaseline(cloneState(state));
+      notify(`Применено → ${layer}`);
+    } catch (e) {
+      notify(e.message, true);
+    }
+  }, [state, notify]);
+
+  const cancel = () => {
+    setState(baseline ? cloneState(baseline) : cloneState(DEFAULTS));
+    notify("Вернул настройки из эффекта");
+  };
+
+  const resetAll = () => {
+    setState((s) => ({ ...cloneState(DEFAULTS), look: s.look }));
+    notify("Ручные настройки сброшены");
+  };
+
+  const saveCurrent = () => {
+    const name = `${LOOKS[state.look - 1]?.name ?? "Лук"} · мой ${saved.length + 1}`;
+    const next = [...saved, { id: Date.now(), name, state: cloneState(state) }];
+    setSaved(next);
+    storeSaved(next);
+    notify(`Сохранено: ${name}`);
+  };
+
+  const deleteSaved = (id) => {
+    const next = saved.filter((s) => s.id !== id);
+    setSaved(next);
+    storeSaved(next);
+  };
+
+  // Ctrl+Enter applies, B toggles before/after (when not typing).
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); apply(); return; }
+      if (e.target.tagName === "INPUT") return;
+      if (e.key === "b" || e.key === "B" || e.code === "KeyB") setCompare((c) => !c);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [apply]);
+
+  return (
+    <div className="app">
+      <header className="topbar">
+        <div className="brand">
+          <span className="logo" />
+          Makimood<span className="brand-sub">looks</span>
+        </div>
+        <label className="search">
+          <svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5" /><path d="M13.2 13.2 17 17" /></svg>
+          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Найти лук…" spellCheck={false} />
+        </label>
+        <div className="spacer" />
+        <button className="btn ghost" onClick={refreshFrame} disabled={loading} title="Взять текущий кадр из композиции">
+          <svg viewBox="0 0 20 20" className={loading ? "spin" : ""}><path d="M16 10a6 6 0 1 1-1.8-4.3M16 3.5v3.2h-3.2" /></svg>
+          Кадр
+        </button>
+        <button className={`btn ghost${compare ? " on" : ""}`} onClick={() => setCompare(!compare)} title="Сравнение до/после (B)">
+          <svg viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="2" /><path d="M10 4v12" /></svg>
+          До / после
+        </button>
+        <button className="btn ghost" onClick={resetAll} title="Сбросить ручные настройки, оставить лук">Сброс</button>
+        <span className="sep" />
+        <button className="btn" onClick={cancel} title="Вернуть настройки из эффекта">Отмена</button>
+        <button className="btn primary" onClick={apply} title="Записать в эффект (Ctrl+Enter)">
+          <svg viewBox="0 0 20 20"><path d="M4.5 10.5 8.5 14.5 15.5 6" /></svg>
+          Применить
+        </button>
+      </header>
+
+      <main className="body">
+        <LookLibrary
+          thumbSource={thumbSource}
+          current={state}
+          saved={saved}
+          query={query}
+          onPick={(i) => update({ look: i + 1 })}
+          onPickSaved={(s) => setState(cloneState(s.state))}
+          onSave={saveCurrent}
+          onDelete={deleteSaved}
+        />
+        <Viewer source={source} state={state} compare={compare} loading={loading} error={error} />
+        <Inspector state={state} update={update} />
+      </main>
+
+      {!inAE && <div className="demo-badge">демо-режим · открыто вне After Effects</div>}
+      {toast && <div key={toast.key} className={`toast${toast.isError ? " err" : ""}`}>{toast.text}</div>}
+    </div>
+  );
+}
