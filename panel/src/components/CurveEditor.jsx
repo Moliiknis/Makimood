@@ -79,7 +79,7 @@ export default function CurveEditor({ curves, onChange }) {
                   onPointerUp={() => setDrag(-1)} />
         ))}
       </svg>
-      <div className="hint">Тяните точки вверх/вниз · двойной клик — сброс канала</div>
+      <div className="hint">Drag points up/down · double-click to reset the channel</div>
     </div>
   );
 }

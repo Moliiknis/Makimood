@@ -11,7 +11,7 @@ export default function Section({ title, children, defaultOpen = true, onReset, 
           {dirty && <span className="dot" />}
         </button>
         {onReset && dirty && (
-          <button className="link" onClick={onReset}>сброс</button>
+          <button className="link" onClick={onReset}>reset</button>
         )}
       </header>
       <div className="section-body">

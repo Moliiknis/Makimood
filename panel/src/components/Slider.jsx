@@ -28,7 +28,7 @@ export default function Slider({ label, value, min, max, def = 0, step = 0.1, un
   const changed = Math.abs(value - def) > step / 2;
 
   return (
-    <div className={`slider${changed ? " changed" : ""}`} onDoubleClick={() => onChange(def)} title="Двойной клик — сброс">
+    <div className={`slider${changed ? " changed" : ""}`} onDoubleClick={() => onChange(def)} title="Double-click to reset">
       <div className="slider-head">
         <span>{label}</span>
         <output>{value.toFixed(digits)}{unit}</output>

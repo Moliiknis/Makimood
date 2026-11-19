@@ -11,18 +11,18 @@ function look(exposure, contrast, saturation, temperature, tint, lift, gamma, ga
 }
 
 export const LOOKS = [
-  { name: "None",          mood: "без лука",        l: look(0, 1, 1, 0, 0, Z, ONE, ONE, Z, 0, Z, 0, 0, 0, 0) },
-  { name: "Teal & Orange", mood: "блокбастер",      l: look(0, 1.15, 1.1, 0.05, 0, Z, ONE, ONE, [0, 0.55, 0.6], 0.35, [1, 0.6, 0.25], 0.3, 0, 0.3, 0.15) },
-  { name: "Warm Film",     mood: "тёплая плёнка",   l: look(0, 1.08, 0.95, 0.35, 0, [0.03, 0.02, 0], [1.03, 1, 0.95], ONE, Z, 0, [1, 0.8, 0.55], 0.15, 0.15, 0.5, 0.2) },
-  { name: "Cold Night",    mood: "ночь",            l: look(-0.4, 1.15, 0.75, -0.45, 0, Z, ONE, ONE, [0.1, 0.25, 0.6], 0.35, Z, 0, 0, 0.3, 0.3) },
-  { name: "Bleach",        mood: "жёсткий контраст", l: look(0, 1.35, 0.45, 0, 0, Z, ONE, ONE, Z, 0, Z, 0, 0, 0.2, 0.15) },
-  { name: "Faded Matte",   mood: "матовый",         l: look(0, 0.85, 0.85, 0.05, 0, [0.02, 0.02, 0.04], ONE, ONE, Z, 0, [1, 0.85, 0.65], 0.12, 0.45, 0.2, 0) },
-  { name: "Golden Hour",   mood: "закат",           l: look(0.15, 1.05, 1.15, 0.6, 0.05, Z, ONE, ONE, Z, 0, [1, 0.75, 0.3], 0.35, 0, 0.5, 0.2) },
-  { name: "Neon Dusk",     mood: "неон",            l: look(0, 1.15, 1.3, -0.05, 0.1, Z, ONE, ONE, [0.6, 0.1, 0.7], 0.4, [0.2, 0.9, 1], 0.3, 0, 0.2, 0.25) },
-  { name: "Noir",          mood: "ч/б",             l: look(-0.1, 1.4, 0, 0, 0, Z, ONE, ONE, Z, 0, Z, 0, 0, 0.3, 0.35) },
-  { name: "Vintage",       mood: "ретро",           l: look(0, 0.92, 0.75, 0.25, -0.15, Z, ONE, ONE, [0.2, 0.4, 0.3], 0.2, [1, 0.9, 0.5], 0.25, 0.3, 0.2, 0.3) },
-  { name: "Arctic",        mood: "холодный свет",   l: look(0.25, 0.95, 0.65, -0.35, 0, Z, ONE, ONE, Z, 0, [0.7, 0.9, 1], 0.25, 0, 0.4, 0) },
-  { name: "Emerald",       mood: "изумруд",         l: look(0, 1.15, 0.85, 0, -0.3, Z, ONE, ONE, [0.05, 0.5, 0.3], 0.35, Z, 0, 0, 0.2, 0.25) },
+  { name: "None",          mood: "no look",          l: look(0, 1, 1, 0, 0, Z, ONE, ONE, Z, 0, Z, 0, 0, 0, 0) },
+  { name: "Teal & Orange", mood: "blockbuster",      l: look(0, 1.15, 1.1, 0.05, 0, Z, ONE, ONE, [0, 0.55, 0.6], 0.35, [1, 0.6, 0.25], 0.3, 0, 0.3, 0.15) },
+  { name: "Warm Film",     mood: "warm film",        l: look(0, 1.08, 0.95, 0.35, 0, [0.03, 0.02, 0], [1.03, 1, 0.95], ONE, Z, 0, [1, 0.8, 0.55], 0.15, 0.15, 0.5, 0.2) },
+  { name: "Cold Night",    mood: "night",            l: look(-0.4, 1.15, 0.75, -0.45, 0, Z, ONE, ONE, [0.1, 0.25, 0.6], 0.35, Z, 0, 0, 0.3, 0.3) },
+  { name: "Bleach",        mood: "hard contrast",   l: look(0, 1.35, 0.45, 0, 0, Z, ONE, ONE, Z, 0, Z, 0, 0, 0.2, 0.15) },
+  { name: "Faded Matte",   mood: "matte",            l: look(0, 0.85, 0.85, 0.05, 0, [0.02, 0.02, 0.04], ONE, ONE, Z, 0, [1, 0.85, 0.65], 0.12, 0.45, 0.2, 0) },
+  { name: "Golden Hour",   mood: "sunset",           l: look(0.15, 1.05, 1.15, 0.6, 0.05, Z, ONE, ONE, Z, 0, [1, 0.75, 0.3], 0.35, 0, 0.5, 0.2) },
+  { name: "Neon Dusk",     mood: "neon",             l: look(0, 1.15, 1.3, -0.05, 0.1, Z, ONE, ONE, [0.6, 0.1, 0.7], 0.4, [0.2, 0.9, 1], 0.3, 0, 0.2, 0.25) },
+  { name: "Noir",          mood: "b&w",              l: look(-0.1, 1.4, 0, 0, 0, Z, ONE, ONE, Z, 0, Z, 0, 0, 0.3, 0.35) },
+  { name: "Vintage",       mood: "retro",            l: look(0, 0.92, 0.75, 0.25, -0.15, Z, ONE, ONE, [0.2, 0.4, 0.3], 0.2, [1, 0.9, 0.5], 0.25, 0.3, 0.2, 0.3) },
+  { name: "Arctic",        mood: "cold light",       l: look(0.25, 0.95, 0.65, -0.35, 0, Z, ONE, ONE, Z, 0, [0.7, 0.9, 1], 0.25, 0, 0.4, 0) },
+  { name: "Emerald",       mood: "emerald",          l: look(0, 1.15, 0.85, 0, -0.3, Z, ONE, ONE, [0.05, 0.5, 0.3], 0.35, Z, 0, 0, 0.2, 0.25) },
 ];
 
 export const WHEEL_NAMES = ["Shadows", "Midtones", "Highlights"];

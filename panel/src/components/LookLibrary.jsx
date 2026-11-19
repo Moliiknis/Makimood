@@ -26,7 +26,7 @@ export default function LookLibrary({ thumbSource, current, saved, query, onPick
 
   return (
     <aside className="library">
-      <div className="lib-group">Встроенные</div>
+      <div className="lib-group">Built-in</div>
       <div className="lib-grid">
         {LOOKS.map((look, i) => match(look.name, look.mood) && (
           <button key={look.name} className={`card${current.look === i + 1 ? " active" : ""}`}
@@ -41,16 +41,16 @@ export default function LookLibrary({ thumbSource, current, saved, query, onPick
       </div>
 
       <div className="lib-group">
-        Мои
-        <button className="link" onClick={onSave} title="Сохранить текущие настройки как лук">+ сохранить</button>
+        Mine
+        <button className="link" onClick={onSave} title="Save the current settings as a look">+ save</button>
       </div>
       <div className="lib-grid">
-        {saved.length === 0 && <div className="lib-empty">Настройте кадр и нажмите «+ сохранить»</div>}
+        {saved.length === 0 && <div className="lib-empty">Grade the frame and press + save</div>}
         {saved.map((s, i) => match(s.name) && (
           <button key={s.id} className="card" onClick={() => onPickSaved(s)}>
             <div className="thumb">
               {savedThumbs[i] ? <img src={savedThumbs[i]} alt="" /> : <div className="shimmer" />}
-              <span className="card-del" role="button" title="Удалить"
+              <span className="card-del" role="button" title="Delete"
                     onClick={(e) => { e.stopPropagation(); onDelete(s.id); }}>×</span>
             </div>
             <div className="card-name">{s.name}</div>

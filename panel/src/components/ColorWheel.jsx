@@ -55,7 +55,7 @@ export default function ColorWheel({ label, value, onChange }) {
         onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); setFromPointer(e); }}
         onPointerMove={(e) => { if (e.buttons & 1) setFromPointer(e); }}
         onDoubleClick={() => onChange([0, 0, level])}
-        title="Тяните точку · Shift — точнее · двойной клик — сброс"
+        title="Drag the dot · Shift for fine control · double-click to reset"
       >
         <canvas ref={canvasRef} style={{ width: SIZE, height: SIZE }} />
         <span className="wheel-cross" />
@@ -68,7 +68,7 @@ export default function ColorWheel({ label, value, onChange }) {
         />
       </div>
       <div className="wheel-label">{label}</div>
-      <Slider label="уровень" value={level} min={-100} max={100} def={0} step={0.5} digits={0}
+      <Slider label="level" value={level} min={-100} max={100} def={0} step={0.5} digits={0}
               onChange={(v) => onChange([x, y, v])} />
     </div>
   );

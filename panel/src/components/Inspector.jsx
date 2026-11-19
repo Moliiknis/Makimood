@@ -4,7 +4,7 @@ import CurveEditor from "./CurveEditor.jsx";
 import Section from "./Section.jsx";
 import Slider from "./Slider.jsx";
 
-const WHEEL_LABELS = { Shadows: "Тени", Midtones: "Средние", Highlights: "Света" };
+const WHEEL_LABELS = { Shadows: "Shadows", Midtones: "Midtones", Highlights: "Highlights" };
 
 const toHex = (rgb) => "#" + rgb.map((c) => Math.round(c * 255).toString(16).padStart(2, "0")).join("");
 const fromHex = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
@@ -25,17 +25,17 @@ export default function Inspector({ state, update }) {
 
   return (
     <aside className="inspector">
-      <Section title="Лук">
+      <Section title="Look">
         <div className="look-pill">
           <span className="look-dot" />
           <b>{LOOKS[state.look - 1]?.name ?? "—"}</b>
           <span className="muted">{LOOKS[state.look - 1]?.mood}</span>
         </div>
-        <Slider label="Сила" value={state.strength} min={0} max={200} def={100} unit="%" digits={0} step={1}
+        <Slider label="Strength" value={state.strength} min={0} max={200} def={100} unit="%" digits={0} step={1}
                 onChange={set("strength")} />
       </Section>
 
-      <Section title="Цветовые круги" dirty={wheelsDirty}
+      <Section title="Color wheels" dirty={wheelsDirty}
                onReset={() => update({ wheels: copy(DEFAULTS.wheels) })}>
         <div className="wheels">
           {WHEEL_NAMES.map((name, r) => (
@@ -45,39 +45,39 @@ export default function Inspector({ state, update }) {
         </div>
       </Section>
 
-      <Section title="Кривые" dirty={curvesDirty}
+      <Section title="Curves" dirty={curvesDirty}
                onReset={() => update({ curves: copy(DEFAULTS.curves) })}>
         <CurveEditor curves={state.curves} onChange={set("curves")} />
       </Section>
 
-      <Section title="Свет и цвет" dirty={differs(state, LIGHT)} onReset={reset(LIGHT)}>
-        <Slider label="Экспозиция" value={state.exposure} min={-3} max={3} def={0} step={0.01} digits={2} onChange={set("exposure")} />
-        <Slider label="Контраст" value={state.contrast} min={0} max={200} def={100} step={1} digits={0} unit="%" onChange={set("contrast")} />
-        <Slider label="Насыщенность" value={state.saturation} min={0} max={200} def={100} step={1} digits={0} unit="%" onChange={set("saturation")} />
-        <Slider label="Температура" value={state.temperature} min={-100} max={100} def={0} step={1} digits={0}
+      <Section title="Light and color" dirty={differs(state, LIGHT)} onReset={reset(LIGHT)}>
+        <Slider label="Exposure" value={state.exposure} min={-3} max={3} def={0} step={0.01} digits={2} onChange={set("exposure")} />
+        <Slider label="Contrast" value={state.contrast} min={0} max={200} def={100} step={1} digits={0} unit="%" onChange={set("contrast")} />
+        <Slider label="Saturation" value={state.saturation} min={0} max={200} def={100} step={1} digits={0} unit="%" onChange={set("saturation")} />
+        <Slider label="Temperature" value={state.temperature} min={-100} max={100} def={0} step={1} digits={0}
                 track="linear-gradient(90deg,#3d7bff,#9aa3b5 50%,#ff9a3d)" onChange={set("temperature")} />
-        <Slider label="Оттенок" value={state.tint} min={-100} max={100} def={0} step={1} digits={0}
+        <Slider label="Tint" value={state.tint} min={-100} max={100} def={0} step={1} digits={0}
                 track="linear-gradient(90deg,#3ddc84,#9aa3b5 50%,#e04fd8)" onChange={set("tint")} />
-        <Slider label="Мягкие света" value={state.rolloff} min={0} max={100} def={0} step={1} digits={0} unit="%" onChange={set("rolloff")} />
+        <Slider label="Highlight rolloff" value={state.rolloff} min={0} max={100} def={0} step={1} digits={0} unit="%" onChange={set("rolloff")} />
       </Section>
 
-      <Section title="Тонирование" dirty={differs(state, TONE)} onReset={reset(TONE)} defaultOpen={false}>
+      <Section title="Toning" dirty={differs(state, TONE)} onReset={reset(TONE)} defaultOpen={false}>
         <div className="tone-row">
           <input type="color" value={toHex(state.shadowColor)} onChange={(e) => update({ shadowColor: fromHex(e.target.value) })} />
-          <Slider label="Тени" value={state.shadowAmount} min={0} max={100} def={0} step={1} digits={0} unit="%" onChange={set("shadowAmount")} />
+          <Slider label="Shadows" value={state.shadowAmount} min={0} max={100} def={0} step={1} digits={0} unit="%" onChange={set("shadowAmount")} />
         </div>
         <div className="tone-row">
           <input type="color" value={toHex(state.highColor)} onChange={(e) => update({ highColor: fromHex(e.target.value) })} />
-          <Slider label="Света" value={state.highAmount} min={0} max={100} def={0} step={1} digits={0} unit="%" onChange={set("highAmount")} />
+          <Slider label="Highlights" value={state.highAmount} min={0} max={100} def={0} step={1} digits={0} unit="%" onChange={set("highAmount")} />
         </div>
       </Section>
 
-      <Section title="Плёнка" dirty={differs(state, FILM)} onReset={reset(FILM)} defaultOpen={false}>
-        <Slider label="Выцветание" value={state.fade} min={0} max={100} def={0} step={1} digits={0} unit="%" onChange={set("fade")} />
-        <Slider label="Виньетка" value={state.vignette} min={-100} max={100} def={0} step={1} digits={0} unit="%" onChange={set("vignette")} />
-        <Slider label="Размер виньетки" value={state.vignetteSize} min={10} max={200} def={100} step={1} digits={0} unit="%" onChange={set("vignetteSize")} />
-        <Slider label="Мягкость виньетки" value={state.vignetteSoftness} min={1} max={100} def={50} step={1} digits={0} unit="%" onChange={set("vignetteSoftness")} />
-        <Slider label="Зерно" value={state.grain} min={0} max={100} def={0} step={1} digits={0} unit="%" onChange={set("grain")} />
+      <Section title="Film" dirty={differs(state, FILM)} onReset={reset(FILM)} defaultOpen={false}>
+        <Slider label="Fade" value={state.fade} min={0} max={100} def={0} step={1} digits={0} unit="%" onChange={set("fade")} />
+        <Slider label="Vignette" value={state.vignette} min={-100} max={100} def={0} step={1} digits={0} unit="%" onChange={set("vignette")} />
+        <Slider label="Vignette size" value={state.vignetteSize} min={10} max={200} def={100} step={1} digits={0} unit="%" onChange={set("vignetteSize")} />
+        <Slider label="Vignette softness" value={state.vignetteSoftness} min={1} max={100} def={50} step={1} digits={0} unit="%" onChange={set("vignetteSoftness")} />
+        <Slider label="Grain" value={state.grain} min={0} max={100} def={0} step={1} digits={0} unit="%" onChange={set("grain")} />
       </Section>
     </aside>
   );

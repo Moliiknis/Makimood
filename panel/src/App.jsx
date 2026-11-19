@@ -87,7 +87,7 @@ export default function App() {
     try {
       const layer = await applyParams(serialize(state));
       setBaseline(cloneState(state));
-      notify(`Применено → ${layer}`);
+      notify(`Applied → ${layer}`);
     } catch (e) {
       notify(e.message, true);
     }
@@ -95,20 +95,20 @@ export default function App() {
 
   const cancel = () => {
     setState(baseline ? cloneState(baseline) : cloneState(DEFAULTS));
-    notify("Вернул настройки из эффекта");
+    notify("Restored settings from the effect");
   };
 
   const resetAll = () => {
     setState((s) => ({ ...cloneState(DEFAULTS), look: s.look }));
-    notify("Ручные настройки сброшены");
+    notify("Manual settings reset");
   };
 
   const saveCurrent = () => {
-    const name = `${LOOKS[state.look - 1]?.name ?? "Лук"} · мой ${saved.length + 1}`;
+    const name = `${LOOKS[state.look - 1]?.name ?? "Look"} · my ${saved.length + 1}`;
     const next = [...saved, { id: Date.now(), name, state: cloneState(state) }];
     setSaved(next);
     storeSaved(next);
-    notify(`Сохранено: ${name}`);
+    notify(`Saved: ${name}`);
   };
 
   const deleteSaved = (id) => {
@@ -137,23 +137,23 @@ export default function App() {
         </div>
         <label className="search">
           <svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5" /><path d="M13.2 13.2 17 17" /></svg>
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Найти лук…" spellCheck={false} />
+          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Find a look…" spellCheck={false} />
         </label>
         <div className="spacer" />
-        <button className="btn ghost" onClick={refreshFrame} disabled={loading} title="Взять текущий кадр из композиции">
+        <button className="btn ghost" onClick={refreshFrame} disabled={loading} title="Grab the current frame from the composition">
           <svg viewBox="0 0 20 20" className={loading ? "spin" : ""}><path d="M16 10a6 6 0 1 1-1.8-4.3M16 3.5v3.2h-3.2" /></svg>
-          Кадр
+          Frame
         </button>
-        <button className={`btn ghost${compare ? " on" : ""}`} onClick={() => setCompare(!compare)} title="Сравнение до/после (B)">
+        <button className={`btn ghost${compare ? " on" : ""}`} onClick={() => setCompare(!compare)} title="Before/after comparison (B)">
           <svg viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="2" /><path d="M10 4v12" /></svg>
-          До / после
+          Before / after
         </button>
-        <button className="btn ghost" onClick={resetAll} title="Сбросить ручные настройки, оставить лук">Сброс</button>
+        <button className="btn ghost" onClick={resetAll} title="Reset manual settings, keep the look">Reset</button>
         <span className="sep" />
-        <button className="btn" onClick={cancel} title="Вернуть настройки из эффекта">Отмена</button>
-        <button className="btn primary" onClick={apply} title="Записать в эффект (Ctrl+Enter)">
+        <button className="btn" onClick={cancel} title="Restore settings from the effect">Cancel</button>
+        <button className="btn primary" onClick={apply} title="Write to the effect (Ctrl+Enter)">
           <svg viewBox="0 0 20 20"><path d="M4.5 10.5 8.5 14.5 15.5 6" /></svg>
-          Применить
+          Apply
         </button>
       </header>
 
@@ -172,7 +172,7 @@ export default function App() {
         <Inspector state={state} update={update} />
       </main>
 
-      {!inAE && <div className="demo-badge">демо-режим · открыто вне After Effects</div>}
+      {!inAE && <div className="demo-badge">demo mode · opened outside After Effects</div>}
       {toast && <div key={toast.key} className={`toast${toast.isError ? " err" : ""}`}>{toast.text}</div>}
     </div>
   );

@@ -58,21 +58,21 @@ export default function Viewer({ source, state, compare, loading, error }) {
           {compare && source && (
             <>
               <div className="split" style={{ left: `${split * 100}%` }}><span /></div>
-              <div className="tag left">до</div>
-              <div className="tag right">после</div>
+              <div className="tag left">before</div>
+              <div className="tag right">after</div>
             </>
           )}
           {!source && (
             <div className="placeholder">
-              {error ? <><b>Нет кадра</b>{error}</> : <><div className="shimmer" /><span>Беру кадр из композиции…</span></>}
+              {error ? <><b>No frame</b>{error}</> : <><div className="shimmer" /><span>Grabbing a frame from the composition…</span></>}
             </div>
           )}
         </div>
       </div>
       <div className="viewer-status">
-        {source && <span>{source.width}×{source.height} превью</span>}
-        {source && <span>{renderMs} мс</span>}
-        {loading && source && <span className="pulse">обновляю кадр…</span>}
+        {source && <span>{source.width}×{source.height} preview</span>}
+        {source && <span>{renderMs} ms</span>}
+        {loading && source && <span className="pulse">updating frame…</span>}
       </div>
     </div>
   );

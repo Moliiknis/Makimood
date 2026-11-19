@@ -4,19 +4,19 @@ const cep = typeof window !== "undefined" ? window.__adobe_cep__ : undefined;
 export const inAE = Boolean(cep);
 
 const ERRORS = {
-  nocomp: "Откройте композицию",
-  noplugin: "Плагин Makimood не установлен в After Effects",
+  nocomp: "Open a composition",
+  noplugin: "The Makimood plug-in is not installed in After Effects",
 };
 
 function evalHost(script) {
   return new Promise((resolve, reject) => {
-    if (!cep) { reject(new Error("Панель открыта не в After Effects")); return; }
+    if (!cep) { reject(new Error("The panel is not running inside After Effects")); return; }
     cep.evalScript(script, (res) => {
       const text = String(res ?? "");
       if (text.startsWith("ok:")) resolve(text.slice(3));
       else {
         const code = text.startsWith("err:") ? text.slice(4) : text;
-        reject(new Error(ERRORS[code] || code || "Нет ответа от After Effects"));
+        reject(new Error(ERRORS[code] || code || "No response from After Effects"));
       }
     });
   });
@@ -31,7 +31,7 @@ function loadImage(src) {
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error("Не удалось загрузить кадр"));
+    img.onerror = () => reject(new Error("Could not load the frame"));
     img.src = src;
   });
 }
@@ -41,7 +41,7 @@ export async function grabFrame() {
   if (!inAE) return loadImage(demoFrame());
   const path = await evalHost("mbGrab()");
   const fs = window.cep && window.cep.fs;
-  if (!fs) throw new Error("CEP fs недоступен");
+  if (!fs) throw new Error("CEP fs is not available");
 
   // saveFrameToPng may finish writing slightly after returning — retry briefly.
   for (let attempt = 0; attempt < 20; attempt++) {
@@ -52,7 +52,7 @@ export async function grabFrame() {
     }
     await new Promise((r) => setTimeout(r, 150));
   }
-  throw new Error("Кадр не отрендерился");
+  throw new Error("The frame did not render");
 }
 
 /** Procedural sunset landscape used when running outside AE. */
