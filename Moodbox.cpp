@@ -8,6 +8,7 @@
 // and the user's sliders stack on top.
 
 #include "Moodbox.h"
+#include "MakiUI.h"
 
 #include <algorithm>
 #include <atomic>
@@ -487,10 +488,12 @@ static PF_Err GlobalSetup(PF_InData* in_data, PF_OutData* out_data, PF_ParamDef*
 {
     out_data->my_version = PF_VERSION(MAJOR_VERSION, MINOR_VERSION, BUG_VERSION, STAGE_VERSION, BUILD_VERSION);
     // NON_PARAM_VARY is the worst case (animated grain); QueryDynamicFlags clears it when grain is off.
-    out_data->out_flags = PF_OutFlag_DEEP_COLOR_AWARE | PF_OutFlag_I_DO_DIALOG | PF_OutFlag_NON_PARAM_VARY;
+    out_data->out_flags = PF_OutFlag_DEEP_COLOR_AWARE | PF_OutFlag_I_DO_DIALOG | PF_OutFlag_NON_PARAM_VARY |
+                          PF_OutFlag_SEND_UPDATE_PARAMS_UI;
     out_data->out_flags2 = PF_OutFlag2_SUPPORTS_QUERY_DYNAMIC_FLAGS | PF_OutFlag2_PARAM_GROUP_START_COLLAPSED_FLAG |
                            PF_OutFlag2_SUPPORTS_SMART_RENDER | PF_OutFlag2_FLOAT_COLOR_AWARE |
                            PF_OutFlag2_SUPPORTS_THREADED_RENDERING;
+    MakiUI_Register(in_data, MB_NAME);
     return PF_Err_NONE;
 }
 
@@ -532,6 +535,8 @@ static PF_Err ParamsSetup(PF_InData* in_data, PF_OutData* out_data, PF_ParamDef*
     PF_Err err = PF_Err_NONE;
     PF_ParamDef def;
     const auto PCT = PF_ValueDisplayFlag_PERCENT;
+
+    PF_ADD_POPUPX(MAKIUI_NAME, MakiUI_NUM_CHOICES, MakiUI_FULL, MAKIUI_CHOICES, MAKIUI_FLAGS, UI_DISK_ID);
 
     AEFX_CLR_STRUCT(def);
     PF_ADD_POPUP("Look", kNumLooks, kDefaultLook, LOOK_NAMES, LOOK_DISK_ID);
@@ -748,6 +753,16 @@ extern "C" DllExport PF_Err PluginDataEntryFunction2(PF_PluginDataPtr inPtr,
     return result;
 }
 
+// Minimal keeps only Look and Strength; everything else lives in the Makimood Looks window (Options...).
+static void UpdateInterface(PF_InData* in_data, PF_ParamDef* params[])
+{
+    const bool minimal = params[MB_UI]->u.pd.value == MakiUI_MINIMAL;
+    bool hidden[MB_NUM_PARAMS] = {};
+    for (int i = MB_UI + 1; i < MB_NUM_PARAMS; ++i)
+        hidden[i] = minimal && i != MB_LOOK && i != MB_STRENGTH;
+    MakiUI_Apply(in_data, hidden, MB_NUM_PARAMS);
+}
+
 PF_Err EffectMain(
     PF_Cmd cmd, PF_InData* in_data, PF_OutData* out_data, PF_ParamDef* params[], PF_LayerDef* output, void* extra)
 {
@@ -770,6 +785,10 @@ PF_Err EffectMain(
             break;
         case PF_Cmd_QUERY_DYNAMIC_FLAGS:
             err = QueryDynamicFlags(in_data, out_data, params, extra);
+            break;
+        case PF_Cmd_UPDATE_PARAMS_UI:
+        case PF_Cmd_USER_CHANGED_PARAM:
+            UpdateInterface(in_data, params);
             break;
         case PF_Cmd_SMART_PRE_RENDER:
             err = PreRender(in_data, out_data, reinterpret_cast<PF_PreRenderExtra*>(extra));

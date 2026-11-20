@@ -35,6 +35,7 @@ export default function Inspector({ state, update }) {
                 onChange={set("strength")} />
       </Section>
 
+      <div className="advanced">
       <Section title="Color wheels" dirty={wheelsDirty}
                onReset={() => update({ wheels: copy(DEFAULTS.wheels) })}>
         <div className="wheels">
@@ -79,6 +80,7 @@ export default function Inspector({ state, update }) {
         <Slider label="Vignette softness" value={state.vignetteSoftness} min={1} max={100} def={50} step={1} digits={0} unit="%" onChange={set("vignetteSoftness")} />
         <Slider label="Grain" value={state.grain} min={0} max={100} def={0} step={1} digits={0} unit="%" onChange={set("grain")} />
       </Section>
+      </div>
     </aside>
   );
 }

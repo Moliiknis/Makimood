@@ -309,3 +309,39 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
   .lib-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
   .brand-sub, .search { display: none; }
 }
+
+/* ---------- interface settings (Classic / Minimal / custom) ---------- */
+
+:root { --mi-accent: var(--a2); --mi-glow: rgba(167, 139, 250, 0.14); }
+.gear-slot { display: flex; margin-left: 4px; }
+
+.ui-hide-brand .brand,
+.ui-hide-search .topbar .search,
+.ui-hide-labels .btn .lbl,
+.ui-hide-secondary .secondary-action,
+.ui-hide-library .library,
+.ui-hide-moods .card-mood,
+.ui-hide-moods .look-pill .muted,
+.ui-hide-mine .mine,
+.ui-hide-mine .lib-group,
+.ui-hide-inspector .inspector,
+.ui-hide-advanced .advanced,
+.ui-hide-status .viewer-status { display: none; }
+
+/* Icon-only buttons stay square. */
+.ui-hide-labels .btn { padding-left: 9px; padding-right: 9px; }
+
+/* The body grid follows whichever sidebars are shown. */
+.ui-hide-advanced { --insp-w: 236px; }
+.ui-hide-library .body { grid-template-columns: 1fr var(--insp-w); }
+.ui-hide-inspector .body { grid-template-columns: var(--lib-w) 1fr; }
+.ui-hide-library.ui-hide-inspector .body { grid-template-columns: 1fr; }
+
+[data-density="compact"] { --lib-w: 212px; }
+[data-density="compact"] .topbar { height: 40px; padding: 0 8px; gap: 4px; }
+[data-density="compact"] .library { padding: 8px 8px 16px; }
+[data-density="compact"] .lib-grid { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; }
+[data-density="compact"] .card-name { margin-top: 4px; font-size: 11px; }
+[data-density="compact"] .stage { padding: 10px; }
+[data-density="compact"] .inspector { padding: 4px 10px 16px; }
+[data-density="compact"] .section-toggle { height: 32px; font-size: 12px; }

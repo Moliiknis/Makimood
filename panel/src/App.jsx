@@ -4,6 +4,7 @@ import { applyParams, grabFrame, inAE, readParams } from "./ae.js";
 import Inspector from "./components/Inspector.jsx";
 import LookLibrary from "./components/LookLibrary.jsx";
 import Viewer from "./components/Viewer.jsx";
+import { INTERFACE } from "./interfaceConfig.js";
 
 const PREVIEW_MAX_W = 1280;
 const THUMB_W = 200;
@@ -38,6 +39,9 @@ export default function App() {
   const [saved, setSaved] = useState(loadSaved);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+
+  // Interface presets (Classic / Minimal / custom) with the gear at the end of the top bar.
+  useEffect(() => { window.MakiInterface.init(INTERFACE); }, []);
   const [toast, setToast] = useState(null);
   const toastTimer = useRef(0);
 
@@ -142,19 +146,20 @@ export default function App() {
         <div className="spacer" />
         <button className="btn ghost" onClick={refreshFrame} disabled={loading} title="Grab the current frame from the composition">
           <svg viewBox="0 0 20 20" className={loading ? "spin" : ""}><path d="M16 10a6 6 0 1 1-1.8-4.3M16 3.5v3.2h-3.2" /></svg>
-          Frame
+          <span className="lbl">Frame</span>
         </button>
         <button className={`btn ghost${compare ? " on" : ""}`} onClick={() => setCompare(!compare)} title="Before/after comparison (B)">
           <svg viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="2" /><path d="M10 4v12" /></svg>
-          Before / after
+          <span className="lbl">Before / after</span>
         </button>
-        <button className="btn ghost" onClick={resetAll} title="Reset manual settings, keep the look">Reset</button>
-        <span className="sep" />
-        <button className="btn" onClick={cancel} title="Restore settings from the effect">Cancel</button>
+        <button className="btn ghost secondary-action" onClick={resetAll} title="Reset manual settings, keep the look">Reset</button>
+        <span className="sep secondary-action" />
+        <button className="btn secondary-action" onClick={cancel} title="Restore settings from the effect">Cancel</button>
         <button className="btn primary" onClick={apply} title="Write to the effect (Ctrl+Enter)">
           <svg viewBox="0 0 20 20"><path d="M4.5 10.5 8.5 14.5 15.5 6" /></svg>
-          Apply
+          <span className="lbl">Apply</span>
         </button>
+        <span id="gear-slot" className="gear-slot" />
       </header>
 
       <main className="body">

@@ -42,7 +42,7 @@ resource 'PiPL' (16000) {
 		},
 		/* DEEP_COLOR_AWARE | I_DO_DIALOG | NON_PARAM_VARY (cleared dynamically when grain is off) */
 		AE_Effect_Global_OutFlags {
-			0x2000024
+			0x6000024
 		},
 		/* SUPPORTS_QUERY_DYNAMIC_FLAGS | PARAM_GROUP_START_COLLAPSED | SUPPORTS_SMART_RENDER | FLOAT_COLOR_AWARE | SUPPORTS_THREADED_RENDERING */
 		AE_Effect_Global_OutFlags_2 {

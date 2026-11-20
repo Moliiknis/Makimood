@@ -41,6 +41,7 @@
 enum
 {
     MB_INPUT = 0,
+    MB_UI, // "Interface": Full | Minimal
     MB_LOOK,
     MB_STRENGTH,
     MB_EXPOSURE,
@@ -98,7 +99,8 @@ enum
     WHEELS_TOPIC_END_DISK_ID = WHEEL_FIRST_DISK_ID + 9,
     CURVES_TOPIC_DISK_ID,
     CURVE_FIRST_DISK_ID,                           // 20 ids
-    CURVES_TOPIC_END_DISK_ID = CURVE_FIRST_DISK_ID + 20
+    CURVES_TOPIC_END_DISK_ID = CURVE_FIRST_DISK_ID + 20,
+    UI_DISK_ID = 200
 };
 
 // Where the output buffer and the full layer sit in layer space (for the vignette and grain).

@@ -40,11 +40,11 @@ export default function LookLibrary({ thumbSource, current, saved, query, onPick
         ))}
       </div>
 
-      <div className="lib-group">
+      <div className="lib-group mine">
         Mine
         <button className="link" onClick={onSave} title="Save the current settings as a look">+ save</button>
       </div>
-      <div className="lib-grid">
+      <div className="lib-grid mine">
         {saved.length === 0 && <div className="lib-empty">Grade the frame and press + save</div>}
         {saved.map((s, i) => match(s.name) && (
           <button key={s.id} className="card" onClick={() => onPickSaved(s)}>
