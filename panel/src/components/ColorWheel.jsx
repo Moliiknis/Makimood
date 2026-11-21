@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { hueToRgb } from "../engine.js";
 import Slider from "./Slider.jsx";
 
-const SIZE = 104;
+const SIZE = 80;
 
 /** Hue/offset wheel. value = [x, y, level] in -100..100; x/y map to the puck, level to the slider below. */
 export default function ColorWheel({ label, value, onChange }) {
@@ -68,7 +68,7 @@ export default function ColorWheel({ label, value, onChange }) {
         />
       </div>
       <div className="wheel-label">{label}</div>
-      <Slider label="level" value={level} min={-100} max={100} def={0} step={0.5} digits={0}
+      <Slider inline label="level" value={level} min={-100} max={100} def={0} step={0.5} digits={0}
               onChange={(v) => onChange([x, y, v])} />
     </div>
   );

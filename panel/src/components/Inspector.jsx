@@ -26,10 +26,14 @@ export default function Inspector({ state, update }) {
   return (
     <aside className="inspector">
       <Section title="Look">
-        <div className="look-pill">
-          <span className="look-dot" />
-          <b>{LOOKS[state.look - 1]?.name ?? "—"}</b>
-          <span className="muted">{LOOKS[state.look - 1]?.mood}</span>
+        <div className="param">
+          <div className="param-row">
+            <span className="param-twirl" />
+            <span className="param-label">Look</span>
+            <select className="ae-select look-select" value={state.look} onChange={(e) => update({ look: +e.target.value })}>
+              {LOOKS.map((l, i) => <option key={l.name} value={i + 1}>{l.name}</option>)}
+            </select>
+          </div>
         </div>
         <Slider label="Strength" value={state.strength} min={0} max={200} def={100} unit="%" digits={0} step={1}
                 onChange={set("strength")} />

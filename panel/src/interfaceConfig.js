@@ -1,10 +1,17 @@
 // Interface presets for Makimood Looks: Classic shows everything, Minimal keeps the frame, the looks and Strength.
-function accent(id, label, a1, a2, a3, rgb2) {
-  return {
-    id, label, swatch: `linear-gradient(135deg, ${a1}, ${a2} 55%, ${a3})`,
-    vars: { "--a1": a1, "--a2": a2, "--a3": a3, "--mi-accent": a2, "--mi-glow": `rgba(${rgb2}, 0.14)` },
-  };
+// Accent colors in the AE look: the action color, the value text and the list selection.
+function accent(id, label, color, value, select, selectLine, onColor = "#ffffff") {
+  return { id, label, swatch: color, vars: { "--accent": color, "--accent-on": onColor, "--value": value, "--select": select, "--select-line": selectLine } };
 }
+
+const ACCENTS = [
+  { id: "blue", label: "Blue (After Effects)", swatch: "#2680eb", vars: {} },
+  accent("violet", "Violet", "#7b61ff", "#a493ff", "#3b3560", "#5c4fa8"),
+  accent("teal", "Teal", "#12a594", "#3ccfbd", "#1f4a46", "#2f7a72"),
+  accent("amber", "Amber", "#d9821f", "#f0a54a", "#4f3b22", "#8a6230", "#141414"),
+  accent("pink", "Pink", "#d6456f", "#f0789a", "#4f2a37", "#8a3e58"),
+  accent("graphite", "Graphite", "#8a8a8a", "#d8d8d8", "#3d3d3d", "#5a5a5a", "#141414"),
+];
 
 export const INTERFACE = {
   key: "makimood.interface.v1",
@@ -29,12 +36,5 @@ export const INTERFACE = {
       show: { brand: false, search: false, labels: false, secondary: false, moods: false, mine: false, advanced: false, status: false },
     },
   },
-  accents: [
-    { id: "default", label: "Aurora (default)", swatch: "linear-gradient(135deg, #6ee7f9, #a78bfa 55%, #f472b6)", vars: {} },
-    accent("ocean", "Ocean", "#67e8f9", "#3b82f6", "#6366f1", "59, 130, 246"),
-    accent("mint", "Mint", "#86efac", "#2dd4bf", "#38bdf8", "45, 212, 191"),
-    accent("sunset", "Sunset", "#fde68a", "#fb923c", "#f43f5e", "251, 146, 60"),
-    accent("rose", "Rose", "#f9a8d4", "#f472b6", "#c084fc", "244, 114, 182"),
-    accent("mono", "Mono", "#f4f4f5", "#a1a1aa", "#71717a", "161, 161, 170"),
-  ],
+  accents: ACCENTS,
 };

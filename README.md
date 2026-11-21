@@ -12,7 +12,7 @@
 
 <p align="center"><b>English</b> · <a href="#русский">Русский</a></p>
 
-<p align="center"><a href="https://github.com/Moliiknis/Makimood/releases/latest"><b>⬇ Download Makimood-1.1.0-Setup.exe</b></a></p>
+<p align="center"><a href="https://github.com/Moliiknis/Makimood/releases/latest"><b>⬇ Download Makimood-1.2.0-Setup.exe</b></a></p>
 
 ## English
 
@@ -45,7 +45,7 @@ Choose how much interface you see. Two presets come built in, **Classic** (every
 
 ### Install
 
-1. Download **`Makimood-1.1.0-Setup.exe`** from [Releases](https://github.com/Moliiknis/Makimood/releases/latest).
+1. Download **`Makimood-1.2.0-Setup.exe`** from [Releases](https://github.com/Moliiknis/Makimood/releases/latest).
 2. Close After Effects and run the installer. It asks for administrator rights because the effect goes into the After Effects folder.
 3. Start After Effects and open **Effect › Makimchi › Makimood and Window › Extensions › Makimood Looks**.
 
@@ -59,7 +59,7 @@ Choose how much interface you see. Two presets come built in, **Classic** (every
 Needs Visual Studio 2022+ with *Desktop development with C++* and the [After Effects SDK](https://developer.adobe.com/after-effects/). The SDK is looked up in `%USERPROFILE%\Downloads\AfterEffectsSDK_27.0.0_win\AfterEffectsSDK\Examples`; set `AESDK` to use another folder. The panel also needs Node.js.
 
 ```powershell
-.\build-installer.ps1   # builds the plug-in and release\Makimood-1.1.0-Setup.exe
+.\build-installer.ps1   # builds the plug-in and release\Makimood-1.2.0-Setup.exe
 ```
 
 For development, `install.ps1` in `panel` (after `npm run build`) links the panel to the source folder instead of installing a copy.
@@ -105,7 +105,7 @@ For development, `install.ps1` in `panel` (after `npm run build`) links the pane
 
 ### Установка
 
-1. Нужно скачать **`Makimood-1.1.0-Setup.exe`** со страницы [Releases](https://github.com/Moliiknis/Makimood/releases/latest).
+1. Нужно скачать **`Makimood-1.2.0-Setup.exe`** со страницы [Releases](https://github.com/Moliiknis/Makimood/releases/latest).
 2. Нужно закрыть After Effects и запустить установщик. Он запросит права администратора, потому что эффект ставится в папку After Effects.
 3. Нужно открыть After Effects: **Эффект › Makimchi › Makimood и Окно › Расширения › Makimood Looks**.
 
@@ -119,7 +119,7 @@ For development, `install.ps1` in `panel` (after `npm run build`) links the pane
 Нужны Visual Studio 2022+ с *Desktop development with C++* и [After Effects SDK](https://developer.adobe.com/after-effects/). SDK ищется в `%USERPROFILE%\Downloads\AfterEffectsSDK_27.0.0_win\AfterEffectsSDK\Examples`, другую папку нужно указать в переменной `AESDK`. Для панели также нужен Node.js.
 
 ```powershell
-.\build-installer.ps1   # собирает плагин и release\Makimood-1.1.0-Setup.exe
+.\build-installer.ps1   # собирает плагин и release\Makimood-1.2.0-Setup.exe
 ```
 
 Для разработки `install.ps1` в папке `panel` (после `npm run build`) подключает панель ссылкой на исходники вместо копии.

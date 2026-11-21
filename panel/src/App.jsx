@@ -135,10 +135,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="topbar">
-        <div className="brand">
-          <span className="logo" />
-          Makimood<span className="brand-sub">looks</span>
-        </div>
+        <div className="brand">Makimood Looks</div>
         <label className="search">
           <svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5" /><path d="M13.2 13.2 17 17" /></svg>
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Find a look…" spellCheck={false} />

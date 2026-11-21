@@ -6,7 +6,7 @@ export default function Section({ title, children, defaultOpen = true, onReset, 
     <section className={`section${open ? " open" : ""}`}>
       <header>
         <button className="section-toggle" onClick={() => setOpen(!open)}>
-          <svg viewBox="0 0 12 12" className="chev"><path d="M4 2.5 7.5 6 4 9.5" /></svg>
+          <svg viewBox="0 0 8 8" className="chev" aria-hidden="true"><path d="M1 0l6 4-6 4z" /></svg>
           {title}
           {dirty && <span className="dot" />}
         </button>
